@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #00503a;
+  --color-primary-container: #006a4e;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #92e7c3;
+  --color-primary-fixed: #9ef4d0;
+  --color-primary-fixed-dim: #83d7b4;
+  --color-surface-tint: #046c50;
+
+  --color-secondary: #bb0027;
+  --color-secondary-container: #e41b38;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #fffbff;
+  --color-secondary-fixed: #ffdad8;
+  --color-secondary-fixed-dim: #ffb3b1;
+
+  --color-tertiary: #5d4000;
+  --color-tertiary-container: #7b5600;
+  --color-on-tertiary: #ffffff;
+
+  --color-surface: #f8f9fa;
+  --color-surface-dim: #d9dadb;
+  --color-surface-bright: #f8f9fa;
+  --color-surface-variant: #e1e3e4;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f4f5;
+  --color-surface-container: #edeeef;
+  --color-surface-container-high: #e7e8e9;
+  --color-surface-container-highest: #e1e3e4;
+
+  --color-on-surface: #191c1d;
+  --color-on-surface-variant: #3f4944;
+  --color-background: #f8f9fa;
+  --color-on-background: #191c1d;
+
+  --color-outline: #6f7a73;
+  --color-outline-variant: #bec9c2;
+
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #20b858;
+
+  --font-body: "Inter", sans-serif;
+  --font-headline: "Montserrat", sans-serif;
+  --font-bengali: "Hind Siliguri", "Inter", sans-serif;
+}
+
+body {
+  font-family: "Hind Siliguri", "Inter", sans-serif;
+  background-color: #f8f9fa;
+  color: #191c1d;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+}
+
+section[id] {
+  scroll-margin-top: 7rem;
+}
+
+.skeleton-pulse {
+  animation: skeleton-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.category-product-slider {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 0.75rem) / 2);
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .category-product-slider {
+    grid-auto-columns: calc((100% - 2.5rem) / 3);
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .category-product-slider {
+    grid-auto-columns: calc((100% - 5rem) / 5);
+  }
+}
+
+.font-bengali {
+  font-family: "Hind Siliguri", "Inter", sans-serif;
+}
+
+.font-montserrat {
+  font-family: "Montserrat", sans-serif;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}
+
+.material-symbols-outlined.fill-1 {
+  font-variation-settings:
+    "FILL" 1,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}
+
+@keyframes marquee-continuous {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-continuous {
+  display: flex;
+  width: max-content;
+  animation: marquee-continuous 24s linear infinite;
+}
+
+.animate-marquee-continuous:hover {
+  animation-play-state: paused;
+}
+
+@keyframes whatsapp-wave {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.42);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+.whatsapp-wave {
+  animation: whatsapp-wave 2.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .scroll-smooth {
+    scroll-behavior: auto;
+  }
+
+  .skeleton-pulse {
+    animation: none;
+  }
+
+  .whatsapp-wave {
+    animation: none;
+  }
+}
+
+/* checkout form animation */
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.animate-sheet-up {
+  animation: sheet-up 0.25s ease-out;
+}
