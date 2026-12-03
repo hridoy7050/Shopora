@@ -1326,9 +1326,7 @@ export default function App() {
   }
 
   const isFullPageDirectOrder =
-    activeScreen === "product-detail" &&
-    directOrderData.isOpen &&
-    !directOrderData.fromCart;
+    directOrderData.isOpen && !directOrderData.fromCart;
   const isFullPageCartCheckout =
     directOrderData.isOpen && directOrderData.fromCart === true;
   const isFullPageCheckout =
@@ -1361,7 +1359,7 @@ export default function App() {
       )}
 
       {/* Main content */}
-      <div className={`flex-1 ${isFullPageCartCheckout ? "hidden" : ""}`}>
+      <div className={`flex-1 ${isFullPageCheckout ? "hidden" : ""}`}>
         {activeScreen === "home" && (
           <HomeScreen
             products={products}
@@ -1389,45 +1387,24 @@ export default function App() {
         )}
 
         {activeScreen === "product-detail" && selectedProduct && (
-          <>
-            <div className={isFullPageDirectOrder ? "hidden" : undefined}>
-              <ProductDetailScreen
-                product={selectedProduct}
-                allProducts={products}
-                categories={categories}
-                wishlist={wishlist}
-                recentlyViewedIds={recentlyViewedIds}
-                onToggleWishlist={handleToggleWishlist}
-                onAddToCart={handleAddToCart}
-                onDirectOrder={handleOpenDirectOrder}
-                onSelectProduct={handleOpenProductDetail}
-                onNotifyStockRequest={handleNotifyStockRequest}
-                canDeleteReviews={Boolean(getToken())}
-                onDeleteReview={handleDeleteReview}
-                onReviewAdded={handleReviewAdded}
-                onReviewStatsChange={handleReviewStatsChange}
-                onBack={handleBackFromProductDetail}
-                onSelectCategory={handleSelectCategory}
-              />
-            </div>
-            {isFullPageDirectOrder && (
-              <Suspense
-                fallback={<CheckoutSkeleton fullPage />}
-              >
-                <DirectOrderModal
-                  isOpen={directOrderData.isOpen}
-                  fullPage
-                  onClose={() => setDirectOrderData({ isOpen: false })}
-                  product={directOrderData.product}
-                  quantity={directOrderData.quantity || 1}
-                  cartItems={directOrderData.cartItems}
-                  onPlaceOrder={handlePlaceOrder}
-                  customerProfile={customerProfile ?? guestData.profile}
-                  onCustomerInfoChange={handleCustomerInfoChange}
-                />
-              </Suspense>
-            )}
-          </>
+          <ProductDetailScreen
+            product={selectedProduct}
+            allProducts={products}
+            categories={categories}
+            wishlist={wishlist}
+            recentlyViewedIds={recentlyViewedIds}
+            onToggleWishlist={handleToggleWishlist}
+            onAddToCart={handleAddToCart}
+            onDirectOrder={handleOpenDirectOrder}
+            onSelectProduct={handleOpenProductDetail}
+            onNotifyStockRequest={handleNotifyStockRequest}
+            canDeleteReviews={Boolean(getToken())}
+            onDeleteReview={handleDeleteReview}
+            onReviewAdded={handleReviewAdded}
+            onReviewStatsChange={handleReviewStatsChange}
+            onBack={handleBackFromProductDetail}
+            onSelectCategory={handleSelectCategory}
+          />
         )}
 
         {activeScreen === "admin" && (
@@ -1492,6 +1469,27 @@ export default function App() {
         </div>
       )}
 
+      {isFullPageDirectOrder && (
+        <div className="flex-1">
+          <Suspense fallback={<CheckoutSkeleton fullPage />}>
+            <DirectOrderModal
+              isOpen={directOrderData.isOpen}
+              fullPage
+              backLabel={
+                activeScreen === "product-detail"
+                  ? "Back to Product Details"
+                  : "Continue Shopping"
+              }
+              onClose={() => setDirectOrderData({ isOpen: false })}
+              cartItems={directOrderData.cartItems}
+              onPlaceOrder={handlePlaceOrder}
+              customerProfile={customerProfile ?? guestData.profile}
+              onCustomerInfoChange={handleCustomerInfoChange}
+            />
+          </Suspense>
+        </div>
+      )}
+
       {/* Review slider & footer (customer screens only) */}
       {activeScreen !== "admin" && !isFullPageCheckout && (
         <>
@@ -1517,21 +1515,6 @@ export default function App() {
             onRemoveItem={handleRemoveCartItem}
             onClearCart={handleClearCart}
             onDirectCheckout={handleOpenCartDirectOrder}
-          />
-        </Suspense>
-      )}
-
-      {directOrderData.isOpen && !isFullPageCheckout && (
-        <Suspense fallback={<CheckoutSkeleton />}>
-          <DirectOrderModal
-            isOpen={directOrderData.isOpen}
-            onClose={() => setDirectOrderData({ isOpen: false })}
-            product={directOrderData.product}
-            quantity={directOrderData.quantity || 1}
-            cartItems={directOrderData.cartItems}
-            onPlaceOrder={handlePlaceOrder}
-            customerProfile={customerProfile ?? guestData.profile}
-            onCustomerInfoChange={handleCustomerInfoChange}
           />
         </Suspense>
       )}

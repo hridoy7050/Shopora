@@ -132,7 +132,8 @@ const COURIER_LIST: CourierPartner[] = [
 /* helpers                                                             */
 /* ------------------------------------------------------------------ */
 
-const orderStatus = (order: OrderItem) => (order.status || "pending").toLowerCase();
+const orderStatus = (order: OrderItem) =>
+  (order.status || "pending").toLowerCase();
 
 const isDeliveredOrder = (order: OrderItem) =>
   ["delivered", "completed"].includes(orderStatus(order));
@@ -343,7 +344,8 @@ const ProductLines: React.FC<{
               {(model ||
                 line.selectedSize ||
                 line.selectedColor ||
-                Object.keys(line.selectedVariantAttributes || {}).length > 0) && (
+                Object.keys(line.selectedVariantAttributes || {}).length >
+                  0) && (
                 <div className="flex flex-wrap gap-1 mt-1">
                   {model && <Chip>Model: {model}</Chip>}
                   {line.selectedSize && <Chip>Size: {line.selectedSize}</Chip>}
@@ -944,7 +946,8 @@ export const AdminOrderManagementDashboard: React.FC<
         </p>
         <p className="text-[11px] text-gray-500 capitalize">
           Payment status:{" "}
-          {(order.paymentStatus ||
+          {(
+            order.paymentStatus ||
             (paid >= order.total
               ? "paid"
               : paid > 0
@@ -969,7 +972,10 @@ export const AdminOrderManagementDashboard: React.FC<
     return (
       <Suspense
         fallback={
-          <div role="status" className="rounded-2xl bg-white p-6 text-sm text-gray-500">
+          <div
+            role="status"
+            className="rounded-2xl bg-white p-6 text-sm text-gray-500"
+          >
             Loading order editor...
           </div>
         }
@@ -990,7 +996,10 @@ export const AdminOrderManagementDashboard: React.FC<
     return (
       <Suspense
         fallback={
-          <div role="status" className="rounded-2xl bg-white p-6 text-sm text-gray-500">
+          <div
+            role="status"
+            className="rounded-2xl bg-white p-6 text-sm text-gray-500"
+          >
             Loading checkout...
           </div>
         }
@@ -998,9 +1007,7 @@ export const AdminOrderManagementDashboard: React.FC<
         <AdminManualOrderModal
           onBack={() => setIsAddModalOpen(false)}
           products={products}
-          onAddOrder={(newOrd) =>
-            onAddOrder ? onAddOrder(newOrd) : undefined
-          }
+          onAddOrder={(newOrd) => (onAddOrder ? onAddOrder(newOrd) : undefined)}
           onOpenInvoice={(ord) => setInvoiceOrders([ord])}
         />
       </Suspense>
@@ -1011,7 +1018,10 @@ export const AdminOrderManagementDashboard: React.FC<
     return (
       <Suspense
         fallback={
-          <div role="status" className="rounded-2xl bg-white p-6 text-sm text-gray-500">
+          <div
+            role="status"
+            className="rounded-2xl bg-white p-6 text-sm text-gray-500"
+          >
             Loading order details...
           </div>
         }
@@ -1492,7 +1502,7 @@ export const AdminOrderManagementDashboard: React.FC<
 
       {/* ============ Bulk action bar (appears when orders are selected) ============ */}
       {hasSelection && (
-        <div className="fixed z-40 inset-x-3 bottom-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 pb-[env(safe-area-inset-bottom)]">
+        <div className="fixed z-40 inset-x-3 bottom-15 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 pb-[env(safe-area-inset-bottom)]">
           <div className="bg-gray-900 text-white rounded-2xl shadow-2xl px-3 py-2.5 flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <span className="shrink-0 pl-1 pr-2 text-sm font-semibold whitespace-nowrap">
               {selectedOrderIds.length} selected
