@@ -199,9 +199,7 @@ export const AdminDashboardOverview: React.FC<AdminDashboardOverviewProps> = ({
         onUpdateStatus={(orderId, newStatus) => {
           onUpdateOrderStatus?.(orderId, newStatus);
           setSelectedViewOrder((prev) =>
-            prev && prev.id === orderId
-              ? { ...prev, status: newStatus }
-              : prev,
+            prev && prev.id === orderId ? { ...prev, status: newStatus } : prev,
           );
         }}
       />
@@ -481,7 +479,7 @@ export const AdminDashboardOverview: React.FC<AdminDashboardOverviewProps> = ({
           )}
         </div>
 
-        <div className="bg-white rounded-2xl p-6 border border-gray-200/90 shadow-2xs space-y-4">
+        {/* <div className="bg-white rounded-2xl p-6 border border-gray-200/90 shadow-2xs space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-gray-100">
             <h3 className="font-bold text-sm text-[#191c1d]">
               Courier Logistics
@@ -543,7 +541,7 @@ export const AdminDashboardOverview: React.FC<AdminDashboardOverviewProps> = ({
               <span>Manage Products & Inventory</span>
             </button>
           </div>
-        </div>
+        </div> */}
       </div>
 
       {selectedInvoiceOrder && (
