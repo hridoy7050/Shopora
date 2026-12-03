@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const LOADING_DURATION_MS = 600;
+const LOADING_DURATION_MS = 1000;
 
 const Loading = () => {
   const [progress, setProgress] = useState(0);
