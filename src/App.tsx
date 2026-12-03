@@ -19,6 +19,7 @@ import {
   ReportExpense,
 } from "./types";
 import { ProductDetailScreen } from "./components/ProductDetailScreen";
+import Loading from "./loading";
 import {
   fetchProducts,
   createProductApi,
@@ -1315,7 +1316,13 @@ export default function App() {
   );
 
   // Block rendering until we know the backend is reachable
-  if (isInitialLoading) return <PageLoadingSkeleton screen={activeScreen} />;
+  if (isInitialLoading) {
+    return activeScreen === "home" ? (
+      <Loading />
+    ) : (
+      <PageLoadingSkeleton screen={activeScreen} />
+    );
+  }
   if (initialLoadError) {
     return (
       <InitialLoadError
