@@ -7,6 +7,7 @@
     "dev": "tsx src/server.ts",
     "start": "node src/server.ts",
     "lint": "tsc --noEmit",
+    "seed:admin": "tsx src/scripts/seedAdmin.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
